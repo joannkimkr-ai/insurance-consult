@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta property="og:title" content="내 보험, 제대로 들고 있을까요? 1분 상담 신청">
+<meta property="og:description" content="어떤 보험에 들었는지 잘 모르셔도 괜찮아요. 유어즈에셋 김지안 TFP가 직접 정리해 드립니다.">
+<meta property="og:type" content="website">
+<title>무료 보험 보장분석 상담 신청 · 유어즈에셋(주) TFP 김지안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --ground: #F5F4F7;
+    --card: #FFFFFF;
+    --fill: #F4F2F5;
+    --text: #161E2E;
+    --quiet: #525B6B;
+    --faint: #8A92A0;
+    --key: #7A1025;
+    --on-key: #FFFFFF;
+    --danger: #B02030;
+    --danger-bg: #FFF5F5;
+    --ok: #087F5B;
+    --ok-bg: #E6FCF5;
+    --ring: #0D254C;
+    --hero-bg: linear-gradient(125deg, #7A1025 0%, #680D20 56%, #0D254C 56.4%, #0A1D3D 100%);
+    --hero-ink: #FFFFFF;
+    --hero-sub: rgba(255, 255, 255, 0.9);
+    --hero-chip-bg: rgba(255, 255, 255, 0.18);
+    --hero-chip-ink: #FFFFFF;
+    --card-shadow: 0 2px 14px rgba(13, 37, 76, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E131E;
+      --card: #182030;
+      --fill: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --quiet: #BAC2D0;
+      --faint: #7E899D;
+      --key: #C23A54;
+      --on-key: #FFFFFF;
+      --danger: #FF8787;
+      --danger-bg: rgba(255, 107, 107, 0.14);
+      --ok: #63E6BE;
+      --ok-bg: rgba(32, 201, 151, 0.14);
+      --ring: #C23A54;
+      --hero-bg: linear-gradient(125deg, #7A1025 0%, #5F0C1C 56%, #0D254C 56.4%, #091933 100%);
+      --hero-ink: #FFFFFF;
+      --hero-sub: rgba(255, 255, 255, 0.9);
+      --hero-chip-bg: rgba(255, 255, 255, 0.16);
+      --hero-chip-ink: #FFFFFF;
+      --card-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero {
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    border-radius: 22px;
+    padding: 26px 22px 24px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+
+  .hero-brand {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-wrap: balance;
+    color: var(--hero-ink);
+  }
+
+  .hero p {
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--hero-sub);
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-tag {
+    background: var(--hero-chip-bg);
+    color: var(--hero-chip-ink);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.32;
+  }
+
+  .section-sub {
+    margin: -8px 0 0;
+    font-size: 16px;
+    color: var(--quiet);
+    line-height: 1.48;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .label {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .req {
+    color: var(--danger);
+    font-weight: 700;
+    margin-left: 3px;
+  }
+
+  .opt {
+    color: var(--quiet);
+    font-weight: 500;
+    font-size: 15px;
+    margin-left: 4px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  textarea {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 19px;
+    padding: 15px 16px;
+    min-height: 56px;
+    outline: none;
+    transition: box-shadow 140ms ease-out;
+  }
+
+  textarea {
+    min-height: 112px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--faint);
+  }
+
+  input:focus,
+  textarea:focus {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .privacy-note {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16px;
+    color: var(--quiet);
+    line-height: 1.55;
+  }
+
+  .privacy-note strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .chip {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 12px 16px;
+    min-height: 50px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+  }
+
+  .chip:active {
+    transform: scale(0.97);
+  }
+
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 600;
+  }
+
+  .consent-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .consent-box {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1.8px solid var(--quiet);
+    background: transparent;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+
+  .consent-box:checked {
+    background: var(--key);
+    border-color: var(--key);
+  }
+
+  .consent-box:checked::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--on-key);
+    border-width: 0 2.4px 2.4px 0;
+    transform: rotate(45deg);
+  }
+
+  .consent-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  details {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    cursor: pointer;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .details-body {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.55;
+  }
+
+  .error-box {
+    display: none;
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .error-box.show {
+    display: block;
+  }
+
+  .btn-main {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    min-height: 60px;
+    padding: 16px 18px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 120ms ease-out, opacity 140ms ease-out;
+  }
+
+  .btn-main:active {
+    transform: scale(0.98);
+  }
+
+  .btn-sub {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    min-height: 54px;
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 120ms ease-out;
+  }
+
+  .btn-sub:active {
+    transform: scale(0.98);
+  }
+
+  .done-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+
+  .summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .summary-label {
+    font-size: 15px;
+    color: var(--quiet);
+  }
+
+  .summary-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .copy-area {
+    width: 100%;
+    min-height: 180px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1.55;
+    padding: 14px 16px;
+    resize: none;
+  }
+
+  .copy-hint {
+    font-size: 14px;
+    color: var(--quiet);
+    margin: -4px 0 0;
+  }
+
+  .status-toast {
+    display: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ok);
+    text-align: center;
+    margin: -4px 0 0;
+  }
+
+  .status-toast.show {
+    display: block;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.55;
+    padding: 6px 8px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .history-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .history-row {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 17px;
+  }
+
+  .history-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+  }
+
+  .history-meta {
+    font-size: 15px;
+    color: var(--quiet);
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .btn-mini {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 14px;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .btn-mini.danger {
+    color: var(--danger);
+  }
+
+  .biz-card-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    background: var(--fill);
+  }
+
+  .biz-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+    color: var(--quiet);
+    line-height: 1.55;
+  }
+
+  .biz-meta strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .biz-meta a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  @media (min-width: 720px) {
+    body {
+      padding: 28px 24px 48px;
+    }
+    .hero {
+      padding: 32px 28px;
+    }
+    .hero h1 {
+      font-size: 34px;
+    }
+    .card {
+      padding: 26px 28px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <p class="hero-brand">김지안 TFP · 유어즈에셋(주) 보험상품전문판매법인</p>
+    <h1>내 보험, 제대로 들고 있을까요?</h1>
+    <p>어떤 보험에 들었는지 잘 모르셔도 괜찮아요. 간단한 신청만 남겨 주시면 직접 꼼꼼하게 정리해서 알려 드립니다.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">무료 상담</span>
+      <span class="hero-tag">약 1분 소요</span>
+      <span class="hero-tag">가입 강요 없음</span>
+    </div>
+  </section>
+
+  <!-- 신청 작성 화면 -->
+  <form id="consultForm" class="wrap" style="max-width:100%; margin:0; gap:14px;" novalidate>
+    <section class="card">
+      <h2 class="section-title">1. 연락받을 정보를 입력해 주세요</h2>
+      <p class="section-sub">분석 결과 안내를 위해서만 사용해요.</p>
+
+      <div class="field">
+        <label class="label" for="custName">성함<span class="req">*</span></label>
+        <input id="custName" type="text" placeholder="예: 홍길동" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label class="label" for="custPhone">휴대폰 번호<span class="req">*</span></label>
+        <input id="custPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label class="label" for="custBirth">생년월일 6자리<span class="opt">(선택)</span></label>
+        <input id="custBirth" type="tel" inputmode="numeric" placeholder="예: 751102" maxlength="6">
+      </div>
+
+      <div class="privacy-note">
+        <strong>안심 안내</strong> — 이 화면에서는 <strong>주민등록번호 뒷자리를 받지 않아요.</strong> 실제 보험 조회나 본인인증은 전화 상담 때 안전한 공식 절차로 진행해 드립니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">2. 어떤 점이 궁금하신가요?</h2>
+      <p class="section-sub">해당되는 항목을 여러 개 고르셔도 돼요.</p>
+      <div class="chips" id="topicChips">
+        <button type="button" class="chip" data-value="전체 보장 점검">전체 보장 점검</button>
+        <button type="button" class="chip" data-value="보험료 줄이기">보험료 줄이기</button>
+        <button type="button" class="chip" data-value="실손의료보험">실손의료보험</button>
+        <button type="button" class="chip" data-value="암·뇌·심장 진단비">암·뇌·심장 진단비</button>
+        <button type="button" class="chip" data-value="치매·간병보험">치매·간병보험</button>
+        <button type="button" class="chip" data-value="수술·입원비">수술·입원비</button>
+        <button type="button" class="chip" data-value="연금·노후 준비">연금·노후 준비</button>
+        <button type="button" class="chip" data-value="부모님·자녀 보험">부모님·자녀 보험</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">3. 지금 가입된 보험을 대략 알려 주세요</h2>
+      <p class="section-sub">정확히 모르시면 ‘잘 모르겠어요’를 눌러 주세요.</p>
+
+      <div class="field">
+        <span class="label">가입한 보험 개수</span>
+        <div class="chips" id="countChips">
+          <button type="button" class="chip active" data-value="잘 모르겠어요">잘 모르겠어요</button>
+          <button type="button" class="chip" data-value="1~2개">1~2개</button>
+          <button type="button" class="chip" data-value="3~4개">3~4개</button>
+          <button type="button" class="chip" data-value="5개 이상">5개 이상</button>
+          <button type="button" class="chip" data-value="없어요">없어요</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">한 달 보험료</span>
+        <div class="chips" id="premiumChips">
+          <button type="button" class="chip active" data-value="잘 모르겠어요">잘 모르겠어요</button>
+          <button type="button" class="chip" data-value="10만 원 이하">10만 원 이하</button>
+          <button type="button" class="chip" data-value="10~20만 원">10~20만 원</button>
+          <button type="button" class="chip" data-value="20~30만 원">20~30만 원</button>
+          <button type="button" class="chip" data-value="30만 원 이상">30만 원 이상</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">4. 편한 상담 방법과 시간</h2>
+
+      <div class="field">
+        <span class="label">상담 방법</span>
+        <div class="chips" id="methodChips">
+          <button type="button" class="chip active" data-value="전화 상담">전화 상담</button>
+          <button type="button" class="chip" data-value="카카오톡·문자">카카오톡·문자</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">연락받기 편한 시간</span>
+        <div class="chips" id="timeChips">
+          <button type="button" class="chip" data-value="오전 (9~12시)">오전 (9~12시)</button>
+          <button type="button" class="chip active" data-value="오후 (12~6시)">오후 (12~6시)</button>
+          <button type="button" class="chip" data-value="저녁 (6~9시)">저녁 (6~9시)</button>
+          <button type="button" class="chip" data-value="아무 때나">아무 때나</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="custMemo">추가로 궁금한 점<span class="opt">(선택)</span></label>
+        <textarea id="custMemo" placeholder="고민되는 부분이나 최근 병원 진료·수술 이력 등 편하게 남겨 주세요."></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="errorBox" class="error-box" role="alert"></div>
+
+      <button type="submit" class="btn-main">보장분석 상담 신청하기</button>
+      <a class="btn-sub" href="tel:010-9992-3295">바로 전화로 상담하기 (010-9992-3295)</a>
+    </section>
+  </form>
+
+  <!-- 신청 완료 화면 -->
+  <section id="doneScreen" class="wrap hidden" style="max-width:100%; margin:0; gap:14px;">
+    <div class="card">
+      <span class="done-badge">신청 내용 작성 완료</span>
+      <h2 class="section-title" style="font-size:26px;">상담 신청서가 준비되었어요</h2>
+      <p class="section-sub" style="margin-top:-4px; font-size:16px; line-height:1.55;">아래 내용을 확인하신 뒤, 바로 전화하시거나 문구를 복사해 카카오톡·문자로 보내 주시면 빠르게 분석을 시작할게요.</p>
+
+      <ul class="summary-list" id="summaryList"></ul>
+
+      <div class="field" style="margin-top:4px;">
+        <label class="label" for="copyText">전달할 신청 문구</label>
+        <textarea id="copyText" class="copy-area" readonly></textarea>
+        <p class="copy-hint">버튼을 눌러 복사되지 않으면 문구를 길게 눌러 전체 선택 후 복사해 주세요.</p>
+      </div>
+
+      <button type="button" id="btnCopy" class="btn-main">신청 문구 복사하기</button>
+      <p id="copyToast" class="status-toast">복사되었어요! 카카오톡이나 문자에 붙여 넣어 보내 주세요.</p>
+      <a class="btn-sub" href="tel:010-9992-3295">김지안 TFP에게 전화 걸기</a>
+      <button type="button" id="btnReset" class="btn-sub">내용 수정 / 다시 작성하기</button>
+    </div>
+  </section>
+
+  <!-- 담당자 명함 -->
+  <section class="card">
+    <h2 class="section-title" style="font-size:19px;">담당자 안내 · 유어즈에셋(주)</h2>
+    <img class="biz-card-img" src="business-card.jpg" alt="유어즈에셋(주) TFP 김지안 명함">
+    <div class="biz-meta">
+      <div><strong>유어즈에셋(주) 본점</strong> · 고양시 일산동구 애니골길 14-23, 유어즈에셋 6층</div>
+      <div>Mobile <a href="tel:010-9992-3295">010-9992-3295</a> · TEL <a href="tel:031-904-9000">031-904-9000</a> · FAX 031-901-0050</div>
+      <div>E-mail tuniju@naver.com</div>
+      <div>생명보험(종신·연금·저축·건강) · 손해보험(자동차·화재·실손)</div>
+    </div>
+  </section>
+
+  <!-- 최근 작성 내역 (지안님 테스트 확인용) -->
+  <section id="historySection" class="history-card hidden">
+    <h2 class="section-title" style="font-size:19px;">이 기기에 저장된 신청 내역</h2>
+    <p class="section-sub" style="margin-top:-4px;">테스트로 제출하신 내용이 여기에 남아요.</p>
+    <div id="historyList" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </section>
+
+  <p class="footer-note">
+    담당: TFP 김지안 (유어즈에셋(주)) · 010-9992-3295
+  </p>
+</div>
+
+<script>
+(function () {
+  var STORE_PREFIX = "coverage_req_";
+  var form = document.getElementById("consultForm");
+  var doneScreen = document.getElementById("doneScreen");
+  var errorBox = document.getElementById("errorBox");
+  var summaryList = document.getElementById("summaryList");
+  var copyText = document.getElementById("copyText");
+  var copyToast = document.getElementById("copyToast");
+  var historySection = document.getElementById("historySection");
+  var historyList = document.getElementById("historyList");
+
+  var nameInput = document.getElementById("custName");
+  var phoneInput = document.getElementById("custPhone");
+  var birthInput = document.getElementById("custBirth");
+  var memoInput = document.getElementById("custMemo");
+
+  function formatPhone(val) {
+    var digits = val.replace(/\D/g, "").slice(0, 11);
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 7) return digits.slice(0, 3) + "-" + digits.slice(3);
+    if (digits.length <= 10 && digits.slice(0, 2) === "02") {
+      return digits.slice(0, 2) + "-" + digits.slice(2, 6) + "-" + digits.slice(6);
+    }
+    return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
+  }
+
+  phoneInput.addEventListener("input", function () {
+    phoneInput.value = formatPhone(phoneInput.value);
+  });
+
+  birthInput.addEventListener("input", function () {
+    birthInput.value = birthInput.value.replace(/\D/g, "").slice(0, 6);
+  });
+
+  function setupSingleChips(containerId) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest(".chip");
+      if (!btn) return;
+      var all = box.querySelectorAll(".chip");
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove("active");
+      }
+      btn.classList.add("active");
+    });
+  }
+
+  function setupMultiChips(containerId) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest(".chip");
+      if (!btn) return;
+      btn.classList.toggle("active");
+    });
+  }
+
+  function getSingleValue(containerId, fallback) {
+    var active = document.querySelector("#" + containerId + " .chip.active");
+    return active ? active.getAttribute("data-value") : (fallback || "");
+  }
+
+  function getMultiValues(containerId) {
+    var actives = document.querySelectorAll("#" + containerId + " .chip.active");
+    var arr = [];
+    for (var i = 0; i < actives.length; i++) {
+      arr.push(actives[i].getAttribute("data-value"));
+    }
+    return arr;
+  }
+
+  setupMultiChips("topicChips");
+  setupSingleChips("countChips");
+  setupSingleChips("premiumChips");
+  setupSingleChips("methodChips");
+  setupSingleChips("timeChips");
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add("show");
+    errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function clearError() {
+    errorBox.textContent = "";
+    errorBox.classList.remove("show");
+  }
+
+  function nowLabel() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day + " " + hh + ":" + mm;
+  }
+
+  function buildMessage(entry) {
+    var lines = [
+      "[보장분석 상담 신청]",
+      "성함: " + entry.name,
+      "연락처: " + entry.phone
+    ];
+    if (entry.birth) lines.push("생년월일: " + entry.birth);
+    lines.push("궁금한 점: " + (entry.topics.length ? entry.topics.join(", ") : "전체 보장 점검"));
+    lines.push("가입 보험: " + entry.count + " / 월 " + entry.premium);
+    lines.push("상담 희망: " + entry.method + " · " + entry.time);
+    if (entry.memo) lines.push("추가 메모: " + entry.memo);
+    lines.push("작성 시각: " + entry.createdAt);
+    return lines.join("\n");
+  }
+
+  function renderSummary(entry) {
+    summaryList.innerHTML = "";
+    var rows = [
+      ["성함 / 연락처", entry.name + " · " + entry.phone],
+      ["생년월일", entry.birth ? entry.birth : "미입력"],
+      ["궁금한 보장", entry.topics.length ? entry.topics.join(", ") : "전체 보장 점검"],
+      ["현재 보험 상태", "가입 " + entry.count + " · 월 " + entry.premium],
+      ["희망 상담", entry.method + " (" + entry.time + ")"]
+    ];
+    if (entry.memo) rows.push(["추가 메모", entry.memo]);
+
+    for (var i = 0; i < rows.length; i++) {
+      var li = document.createElement("li");
+      li.className = "summary-item";
+      var lbl = document.createElement("span");
+      lbl.className = "summary-label";
+      lbl.textContent = rows[i][0];
+      var val = document.createElement("span");
+      val.className = "summary-val";
+      val.textContent = rows[i][1];
+      li.appendChild(lbl);
+      li.appendChild(val);
+      summaryList.appendChild(li);
+    }
+  }
+
+  function safeSetItem(k, v) {
+    try {
+      window.localStorage.setItem(k, v);
+    } catch (e) {}
+  }
+
+  function safeRemoveItem(k) {
+    try {
+      window.localStorage.removeItem(k);
+    } catch (e) {}
+  }
+
+  function loadHistory() {
+    var items = [];
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var key = window.localStorage.key(i);
+        if (key && key.indexOf(STORE_PREFIX) === 0) {
+          var raw = window.localStorage.getItem(key);
+          if (raw) {
+            var obj = JSON.parse(raw);
+            if (obj && obj.name) {
+              obj._key = key;
+              items.push(obj);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    items.sort(function (a, b) {
+      return (b.ts || 0) - (a.ts || 0);
+    });
+    return items;
+  }
+
+  function renderHistory() {
+    var items = loadHistory();
+    if (!items.length) {
+      historySection.classList.add("hidden");
+      historyList.innerHTML = "";
+      return;
+    }
+    historySection.classList.remove("hidden");
+    historyList.innerHTML = "";
+    for (var i = 0; i < items.length; i++) {
+      (function (item) {
+        var row = document.createElement("div");
+        row.className = "history-row";
+
+        var top = document.createElement("div");
+        top.className = "history-top";
+        var n = document.createElement("span");
+        n.textContent = item.name + " (" + item.phone + ")";
+        var t = document.createElement("span");
+        t.style.fontWeight = "400";
+        t.style.fontSize = "12px";
+        t.style.color = "var(--quiet)";
+        t.textContent = item.createdAt || "";
+        top.appendChild(n);
+        top.appendChild(t);
+
+        var meta = document.createElement("div");
+        meta.className = "history-meta";
+        var topicStr = (item.topics && item.topics.length) ? item.topics.join(", ") : "전체 보장 점검";
+        meta.textContent = topicStr + " · " + item.method + " (" + item.time + ")";
+
+        var actions = document.createElement("div");
+        actions.className = "row-actions";
+
+        var callA = document.createElement("a");
+        callA.className = "btn-mini";
+        callA.href = "tel:" + item.phone.replace(/\D/g, "");
+        callA.textContent = "전화 걸기";
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-mini danger";
+        delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", function () {
+          safeRemoveItem(item._key);
+          renderHistory();
+        });
+
+        actions.appendChild(callA);
+        actions.appendChild(delBtn);
+
+        row.appendChild(top);
+        row.appendChild(meta);
+        row.appendChild(actions);
+        historyList.appendChild(row);
+      })(items[i]);
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearError();
+
+    var name = nameInput.value.trim();
+    var phone = phoneInput.value.trim();
+    var digits = phone.replace(/\D/g, "");
+    var birth = birthInput.value.trim();
+
+    if (!name) {
+      showError("성함을 입력해 주세요.");
+      nameInput.focus();
+      return;
+    }
+    if (digits.length < 10) {
+      showError("올바른 휴대폰 번호를 입력해 주세요.");
+      phoneInput.focus();
+      return;
+    }
+    if (birth && birth.length !== 6) {
+      showError("생년월일은 숫자 6자리(예: 751102)로 입력하거나 비워 두세요.");
+      birthInput.focus();
+      return;
+    }
+
+    var ts = Date.now();
+    var entry = {
+      ts: ts,
+      createdAt: nowLabel(),
+      name: name,
+      phone: phone,
+      birth: birth,
+      topics: getMultiValues("topicChips"),
+      count: getSingleValue("countChips", "잘 모르겠어요"),
+      premium: getSingleValue("premiumChips", "잘 모르겠어요"),
+      method: getSingleValue("methodChips", "전화 상담"),
+      time: getSingleValue("timeChips", "오후 (12~6시)"),
+      memo: memoInput.value.trim()
+    };
+
+    safeSetItem(STORE_PREFIX + ts, JSON.stringify(entry));
+    renderSummary(entry);
+    copyText.value = buildMessage(entry);
+    copyToast.classList.remove("show");
+
+    form.classList.add("hidden");
+    doneScreen.classList.remove("hidden");
+    renderHistory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("btnCopy").addEventListener("click", function () {
+    copyText.focus();
+    copyText.select();
+    try {
+      copyText.setSelectionRange(0, copyText.value.length);
+    } catch (e) {}
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    if (ok) {
+      copyToast.textContent = "복사되었어요! 카카오톡이나 문자에 붙여 넣어 보내 주세요.";
+    } else {
+      copyToast.textContent = "문구를 선택해 두었어요. 길게 눌러 복사해 주세요.";
+    }
+    copyToast.classList.add("show");
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    doneScreen.classList.add("hidden");
+    form.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderHistory();
+})();
+</script>
+</body>
+</html>
