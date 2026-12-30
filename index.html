@@ -22,6 +22,9 @@
     --danger-bg: #FFF5F5;
     --ok: #087F5B;
     --ok-bg: #E6FCF5;
+    --green: #0B6B63;
+    --green-bg: #E4F2F0;
+    --on-green: #FFFFFF;
     --ring: #0D254C;
     --hero-bg: linear-gradient(125deg, #7A1025 0%, #680D20 56%, #0D254C 56.4%, #0A1D3D 100%);
     --hero-ink: #FFFFFF;
@@ -44,6 +47,9 @@
       --danger-bg: rgba(255, 107, 107, 0.14);
       --ok: #63E6BE;
       --ok-bg: rgba(32, 201, 151, 0.14);
+      --green: #63D6C8;
+      --green-bg: rgba(47, 158, 144, 0.2);
+      --on-green: #06231F;
       --ring: #C23A54;
       --hero-bg: linear-gradient(125deg, #7A1025 0%, #5F0C1C 56%, #0D254C 56.4%, #091933 100%);
       --hero-ink: #FFFFFF;
@@ -129,6 +135,136 @@
     font-weight: 700;
     padding: 8px 14px;
     border-radius: 999px;
+  }
+
+  .hero-tag.green {
+    background: var(--green);
+    color: var(--on-green);
+  }
+
+  /* 안내: 무엇을 정리해 드리는지 */
+  .info-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .info-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .info-list li::before {
+    content: "✓";
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-no {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--on-green);
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step b {
+    display: block;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .step span {
+    display: block;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+
+  .faq {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .faq summary {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .faq summary::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--green);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .faq[open] summary::after {
+    content: "−";
+  }
+
+  .faq .details-body {
+    font-size: 17px;
+    margin-top: 6px;
+  }
+
+  .btn-green {
+    background: var(--green);
+  }
+
+  .apply-title {
+    margin: 6px 4px 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
   }
 
   .card {
@@ -596,10 +732,63 @@
     <p>안녕하세요, 유어즈에셋 김지안 TFP입니다. 갖고계신 보험과 보장내용이 궁금하시다면 직접 꼼꼼하게 정리해 알려드립니다.</p>
     <p>궁금한 점은 편하게 연락 주세요.<br><span style="white-space:nowrap">010-9992-3295</span></p>
     <div class="hero-tags">
-      <span class="hero-tag">무료 상담</span>
+      <span class="hero-tag green">무료 상담</span>
       <span class="hero-tag">약 1분 소요</span>
     </div>
   </section>
+
+  <!-- 안내: 무엇을 정리해 드리는지 -->
+  <section class="card">
+    <h2 class="section-title">이런 것들을 꼼꼼하게 정리해 드려요</h2>
+    <p class="section-sub">갖고 계신 보험을 하나씩 살펴보고, 알기 쉽게 말씀드려요.</p>
+    <ul class="info-list">
+      <li>지금 가입된 보험과 보장 내용을 한눈에 정리</li>
+      <li>빠진 보장, 겹치는 보장 찾아보기</li>
+      <li>보험료가 어디로 새는지 확인</li>
+      <li>필요한 보장만 골라 보완 방법 안내</li>
+    </ul>
+  </section>
+
+  <!-- 안내: 진행 순서 -->
+  <section class="card">
+    <h2 class="section-title">상담은 이렇게 진행돼요</h2>
+    <ol class="steps">
+      <li class="step"><span class="step-no">1</span><div><b>신청</b><span>아래 신청서에 간단히 남겨 주세요</span></div></li>
+      <li class="step"><span class="step-no">2</span><div><b>연락</b><span>편한 시간에 김지안 TFP가 직접 전화드려요</span></div></li>
+      <li class="step"><span class="step-no">3</span><div><b>정리</b><span>가입된 보험과 보장 내용을 함께 살펴봐요</span></div></li>
+      <li class="step"><span class="step-no">4</span><div><b>안내</b><span>부족한 부분과 보완 방법을 알려드려요</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 안내: 자주 묻는 질문 -->
+  <section class="card">
+    <h2 class="section-title">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary>상담 전에 무엇을 준비하면 좋을까요?</summary>
+      <div class="details-body">가입하신 보험 증권이나 보험사 앱의 가입 내역이 있으면 정리가 빨라요. 없으셔도 괜찮아요. 함께 확인하는 방법부터 알려드려요.</div>
+    </details>
+    <details class="faq">
+      <summary>상담 비용은 얼마인가요?</summary>
+      <div class="details-body">무료입니다. 보험을 새로 가입하시는 것이 아닌, 갖고 계신 보험을 점검해 드리는 상담이에요.</div>
+    </details>
+    <details class="faq">
+      <summary>기존 보험을 꼭 바꿔야 하나요?</summary>
+      <div class="details-body">아닙니다. 지금 보장이 충분하면 그대로 유지하시면 돼요. 부족한 부분이 있을 때만 보완 방법을 알려드려요.</div>
+    </details>
+    <details class="faq">
+      <summary>부모님 보험도 대신 신청할 수 있나요?</summary>
+      <div class="details-body">네. 궁금한 점에서 ‘부모님·자녀 보험’을 골라 주세요. 부모님 연세와 갖고 계신 보험을 함께 적어 주시면 더 정확히 알려드릴 수 있어요.</div>
+    </details>
+  </section>
+
+  <!-- 신청으로 이동 -->
+  <section class="card" style="align-items:center;">
+    <h2 class="section-title" style="text-align:center;">궁금한 점이 있으시면 편하게 신청해 주세요</h2>
+    <p class="section-sub" style="text-align:center; margin:0;">아래 신청서는 약 1분이면 충분해요.</p>
+    <a class="btn-main btn-green" href="#applyForm">상담 신청하러 가기</a>
+  </section>
+
+  <h2 class="apply-title" id="applyForm">상담 신청</h2>
 
   <!-- 신청 작성 화면 -->
   <form id="consultForm" class="wrap" style="max-width:100%; margin:0; gap:14px;" novalidate>
@@ -699,7 +888,7 @@
     <section class="card">
       <div id="errorBox" class="error-box" role="alert"></div>
 
-      <button type="submit" class="btn-main">보장분석 상담 신청하기</button>
+      <button type="submit" class="btn-main btn-green">보장분석 상담 신청하기</button>
       <a class="btn-sub" href="tel:010-9992-3295">바로 전화로 상담하기 (010-9992-3295)</a>
     </section>
   </form>
