@@ -265,6 +265,23 @@
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .apply-title::before {
+    content: "";
+    flex-shrink: 0;
+    width: 6px;
+    height: 26px;
+    border-radius: 3px;
+    background: var(--green);
+  }
+
+  #consultForm .section-title {
+    padding-left: 12px;
+    border-left: 4px solid var(--green);
   }
 
   .card {
@@ -348,20 +365,21 @@
 
   input:focus,
   textarea:focus {
-    box-shadow: 0 0 0 2px var(--ring);
+    box-shadow: 0 0 0 2px var(--green);
   }
 
   .privacy-note {
-    background: var(--fill);
+    background: var(--green-bg);
+    border-left: 4px solid var(--green);
     border-radius: 14px;
     padding: 14px 16px;
     font-size: 16px;
-    color: var(--quiet);
+    color: var(--text);
     line-height: 1.55;
   }
 
   .privacy-note strong {
-    color: var(--text);
+    color: var(--green);
     font-weight: 700;
   }
 
@@ -392,9 +410,9 @@
   }
 
   .chip.active {
-    background: var(--key);
-    color: var(--on-key);
-    font-weight: 600;
+    background: var(--green);
+    color: var(--on-green);
+    font-weight: 700;
   }
 
   .consent-row {
@@ -422,8 +440,8 @@
   }
 
   .consent-box:checked {
-    background: var(--key);
-    border-color: var(--key);
+    background: var(--green);
+    border-color: var(--green);
   }
 
   .consent-box:checked::after {
@@ -808,7 +826,7 @@
 
       <div class="field">
         <label class="label" for="custBirth">생년월일 6자리<span class="opt">(선택)</span></label>
-        <input id="custBirth" type="tel" inputmode="numeric" placeholder="예: 751102" maxlength="6">
+        <input id="custBirth" type="tel" inputmode="numeric" placeholder="예: 820315" maxlength="6">
       </div>
 
       <div class="privacy-note">
@@ -908,7 +926,7 @@
         <p class="copy-hint">버튼을 눌러 복사되지 않으면 문구를 길게 눌러 전체 선택 후 복사해 주세요.</p>
       </div>
 
-      <button type="button" id="btnCopy" class="btn-main">신청 문구 복사하기</button>
+      <button type="button" id="btnCopy" class="btn-main btn-green">신청 문구 복사하기</button>
       <p id="copyToast" class="status-toast">복사되었어요! 카카오톡이나 문자에 붙여 넣어 보내 주세요.</p>
       <a class="btn-sub" href="tel:010-9992-3295">김지안 TFP에게 전화 걸기</a>
       <button type="button" id="btnReset" class="btn-sub">내용 수정 / 다시 작성하기</button>
@@ -1193,7 +1211,7 @@
       return;
     }
     if (birth && birth.length !== 6) {
-      showError("생년월일은 숫자 6자리(예: 751102)로 입력하거나 비워 두세요.");
+      showError("생년월일은 숫자 6자리(예: 820315)로 입력하거나 비워 두세요.");
       birthInput.focus();
       return;
     }
